@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX EXOTICS | โชว์รูมซุปเปอร์คาร์ระดับเวิลด์คลาส</title>
+    <!-- Google Fonts: Kanit & Montserrat for Luxury Hybrid Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500;600;700&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#D4AF37',
+                            red: '#E50914',
+                            redHover: '#B20610',
+                            darkBg: '#080808',
+                            cardBg: '#121212',
+                            border: '#1F1F1F',
+                            textGray: '#999999'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Premium Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E50914;
+        }
+        
+        /* Smooth Scale Effect on Hover for Cards */
+        .premium-blur {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        /* Shimmer loading effect */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .animate-shimmer {
+            background: linear-gradient(90deg, #121212 25%, #1a1a1a 50%, #121212 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-brand-darkBg text-white font-sans overflow-x-hidden">
+
+    <!-- NAVIGATION HEADER -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-6 px-6 lg:px-16 flex justify-between items-center bg-black/60 premium-blur border-b border-white/5">
+        <div class="flex items-center gap-2">
+            <a href="#home" class="font-display text-2xl lg:text-3xl font-extrabold tracking-widest text-white hover:opacity-90 transition">
+                APEX<span class="text-brand-red">EXOTICS</span>
+            </a>
+        </div>
+        
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-8">
+            <a href="#home" class="nav-link text-sm uppercase tracking-wider font-semibold hover:text-brand-red transition duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-red after:transition-all after:duration-300 hover:after:w-full">หน้าแรก</a>
+            <a href="#showroom" class="nav-link text-sm uppercase tracking-wider font-semibold hover:text-brand-red transition duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-red after:transition-all after:duration-300 hover:after:w-full">โชว์รูมซุปเปอร์คาร์</a>
+            <a href="#services" class="nav-link text-sm uppercase tracking-wider font-semibold hover:text-brand-red transition duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-red after:transition-all after:duration-300 hover:after:w-full">บริการระดับเอ็กซ์คลูซีฟ</a>
+            <a href="#experience" class="nav-link text-sm uppercase tracking-wider font-semibold hover:text-brand-red transition duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-red after:transition-all after:duration-300 hover:after:w-full">VIP ประสบการณ์</a>
+            <a href="#about" class="nav-link text-sm uppercase tracking-wider font-semibold hover:text-brand-red transition duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-red after:transition-all after:duration-300 hover:after:w-full">เกี่ยวกับเรา</a>
+            <a href="#contact" class="nav-link text-sm uppercase tracking-wider font-semibold hover:text-brand-red transition duration-300 relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-brand-red after:transition-all after:duration-300 hover:after:w-full">ติดต่อเรา</a>
+        </nav>
+
+        <!-- CTAs -->
+        <div class="hidden lg:flex items-center gap-4">
+            <a href="#contact" class="px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-brand-red text-white hover:bg-brand-redHover shadow-lg shadow-brand-red/20 transition duration-300">
+                นัดหมายชมรถ
+            </a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="lg:hidden text-white hover:text-brand-red focus:outline-none transition p-2">
+            <i class="fa-solid fa-bars-staggered text-2xl"></i>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-black/95 premium-blur transform translate-x-full transition-transform duration-500 lg:hidden flex flex-col justify-center items-center gap-8 px-6 text-center">
+        <button id="close-menu-btn" class="absolute top-6 right-6 text-white hover:text-brand-red transition p-2">
+            <i class="fa-solid fa-xmark text-3xl"></i>
+        </button>
+        <a href="#home" class="mobile-nav-link text-2xl font-bold hover:text-brand-red transition">หน้าแรก</a>
+        <a href="#showroom" class="mobile-nav-link text-2xl font-bold hover:text-brand-red transition">โชว์รูมซุปเปอร์คาร์</a>
+        <a href="#services" class="mobile-nav-link text-2xl font-bold hover:text-brand-red transition">บริการระดับเอ็กซ์คลูซีฟ</a>
+        <a href="#experience" class="mobile-nav-link text-2xl font-bold hover:text-brand-red transition">VIP ประสบการณ์</a>
+        <a href="#about" class="mobile-nav-link text-2xl font-bold hover:text-brand-red transition">เกี่ยวกับเรา</a>
+        <a href="#contact" class="mobile-nav-link text-2xl font-bold hover:text-brand-red transition">ติดต่อเรา</a>
+        <a href="#contact" class="mt-4 px-8 py-3 rounded-full text-sm font-bold uppercase tracking-widest bg-brand-red text-white hover:bg-brand-redHover transition">
+            นัดหมายล่วงหน้า
+        </a>
+    </div>
+
+    <!-- HERO SECTION WITH CINEMATIC STYLING -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+        <!-- Visual Background Layer with fallback image & dark radial mask -->
+        <div class="absolute inset-0 z-0 bg-cover bg-center" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(8,8,8,1)), url('https://images.unsplash.com/photo-1503376780353-7e11c27e8b79?auto=format&fit=crop&w=1920&q=80');"></div>
+        
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-16 text-center lg:text-left flex flex-col lg:flex-row items-center gap-12 mt-8 lg:mt-0">
+            <!-- Left Grid Hero Text -->
+            <div class="w-full lg:w-3/5 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-red/10 border border-brand-red/30 text-brand-red text-xs lg:text-sm font-bold tracking-widest uppercase">
+                    <span class="flex h-2 w-2 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-red"></span>
+                    </span>
+                    ยินต้อนรับสู่สังคมอัครยานยนต์อันดับหนึ่ง
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-7xl font-display font-black uppercase leading-tight tracking-tight">
+                    ขีดสุดแห่งความเร็ว<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-red-200 to-brand-red">ที่สะกดทุกสายตา</span>
+                </h1>
+                <p class="text-base sm:text-lg text-brand-textGray font-light max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    สัมผัสยนตรกรรมระดับโลก Hypercars, Supercars และ Ultimate Track Toys จากแบรนด์ที่ทรงอิทธิพลที่สุดในประวัติศาสตร์ความแรง คัดสรรและตรวจสอบกว่า 200 รายการโดยช่างผู้เชี่ยวชาญเฉพาะทาง
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                    <a href="#showroom" class="px-8 py-4 bg-brand-red hover:bg-brand-redHover text-white rounded-xl font-bold tracking-wider uppercase transition-all duration-300 shadow-xl shadow-brand-red/20 hover:scale-[1.03] text-center">
+                        <i class="fa-solid fa-compass mr-2"></i> ค้นหารถในฝัน
+                    </a>
+                    <a href="#contact" class="px-8 py-4 bg-transparent hover:bg-white/10 border border-white/20 text-white rounded-xl font-bold tracking-wider uppercase transition-all duration-300 text-center">
+                        <i class="fa-solid fa-phone-volume mr-2"></i> พูดคุยกับที่ปรึกษา
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Grid Hero Quick Stat Box -->
+            <div class="w-full lg:w-2/5 flex justify-center">
+                <div class="w-full max-w-sm bg-brand-cardBg/80 border border-white/10 p-6 sm:p-8 rounded-3xl premium-blur shadow-2xl relative">
+                    <div class="absolute -top-4 -right-4 bg-brand-red text-white py-1.5 px-4 rounded-xl text-xs font-bold uppercase tracking-widest shadow-lg">
+                        HOT DEAL
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-xs uppercase tracking-widest text-brand-textGray font-bold">Featured Vehicle</p>
+                        <h4 class="text-2xl font-bold font-display mt-1">Ferrari SF90 Spider</h4>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=600&q=80" alt="Ferrari SF90 Spider" class="w-full h-40 object-cover rounded-2xl mb-4 border border-white/5 shadow-inner">
+                    <div class="grid grid-cols-2 gap-3 text-xs mb-6 text-brand-textGray">
+                        <div class="bg-brand-darkBg p-2.5 rounded-lg border border-white/5">
+                            <span class="block text-white font-bold">1,000 HP</span> พลังเครื่องยนต์ไฮบริด
+                        </div>
+                        <div class="bg-brand-darkBg p-2.5 rounded-lg border border-white/5">
+                            <span class="block text-white font-bold">2.5 วินาที</span> อัตราเร่ง 0-100 กม./ชม.
+                        </div>
+                    </div>
+                    <button onclick="openCarModal('ferrari-sf90')" class="w-full py-3 bg-white hover:bg-brand-red hover:text-white text-black font-bold uppercase tracking-widest text-sm rounded-xl transition duration-300">
+                        รายละเอียดเพิ่มเติม
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down indicator -->
+        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center gap-1 opacity-70 animate-bounce">
+            <span class="text-[10px] uppercase tracking-widest text-brand-textGray font-bold">เลื่อนลงเพื่อดูเพิ่มเติม</span>
+            <i class="fa-solid fa-angle-down text-lg text-brand-red"></i>
+        </div>
+    </section>
+
+    <!-- TRUSTED BRAND STRIP -->
+    <section class="py-12 bg-black border-y border-brand-border">
+        <div class="max-w-7xl mx-auto px-6 lg:px-16">
+            <p class="text-center text-xs uppercase tracking-widest font-bold text-brand-textGray mb-8">แบรนด์พันธมิตรและรถยนต์ที่เราเชี่ยวชาญเป็นพิเศษ</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center opacity-60">
+                <span class="font-display font-extrabold text-2xl tracking-wider hover:opacity-100 transition cursor-default">PORSCHE</span>
+                <span class="font-display font-extrabold text-2xl tracking-wider hover:opacity-100 transition cursor-default">LAMBORGHINI</span>
+                <span class="font-display font-extrabold text-2xl tracking-wider hover:opacity-100 transition cursor-default">FERRARI</span>
+                <span class="font-display font-extrabold text-2xl tracking-wider hover:opacity-100 transition cursor-default">MCLAREN</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SHOWROOM SECTION -->
+    <section id="showroom" class="bg-brand-darkBg py-24">
+        <div class="max-w-7xl mx-auto px-6 lg:px-16">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+                <div>
+                    <h2 class="text-xs uppercase tracking-widest text-brand-red font-bold mb-2">Exclusive Inventory</h2>
+                    <h3 class="text-3xl lg:text-5xl font-display font-black uppercase">ซุปเปอร์คาร์ระดับเวิลด์คลาส</h3>
+                </div>
+                <!-- Interactive Search & Filters -->
+                <div class="w-full md:w-auto flex flex-col sm:flex-row gap-4 items-center">
+                    <div class="relative w-full sm:w-64">
+                        <input type="text" id="car-search" oninput="filterCars()" placeholder="ค้นหารุ่นรถที่ต้องการ..." class="w-full bg-brand-cardBg border border-brand-border rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-brand-red text-white">
+                        <i class="fa-solid fa-magnifying-glass absolute right-4 top-3 text-brand-textGray text-sm"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Brand Filters -->
+            <div class="flex flex-wrap gap-2 mb-10 overflow-x-auto pb-2">
+                <button onclick="setActiveFilter('all')" class="filter-btn active px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest bg-brand-red text-white transition-all duration-300">All Vehicles</button>
+                <button onclick="setActiveFilter('ferrari')" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest bg-brand-cardBg border border-brand-border hover:border-brand-red/50 transition-all duration-300">Ferrari</button>
+                <button onclick="setActiveFilter('lamborghini')" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest bg-brand-cardBg border border-brand-border hover:border-brand-red/50 transition-all duration-300">Lamborghini</button>
+                <button onclick="setActiveFilter('porsche')" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest bg-brand-cardBg border border-brand-border hover:border-brand-red/50 transition-all duration-300">Porsche</button>
+                <button onclick="setActiveFilter('mclaren')" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest bg-brand-cardBg border border-brand-border hover:border-brand-red/50 transition-all duration-300">McLaren</button>
+            </div>
+
+            <!-- Car Grid -->
+            <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Ferrari SF90 -->
+                <div class="car-card bg-brand-cardBg rounded-2xl overflow-hidden border border-brand-border group hover:border-brand-red/30 transition-all duration-500 hover:-translate-y-2" data-brand="ferrari" data-name="Ferrari SF90 Stradale">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80" alt="Ferrari SF90 Stradale" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-brand-red text-white py-1 px-3 rounded-lg text-[10px] font-bold tracking-widest uppercase">พร้อมส่งมอบ</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold font-display text-white">Ferrari SF90 Stradale</h4>
+                            <span class="text-xs text-brand-red font-bold uppercase tracking-widest mt-1">NEW</span>
+                        </div>
+                        <p class="text-xs text-brand-textGray mb-4">ที่สุดแห่งซุปเปอร์คาร์ปลั๊กอินไฮบริดขุมพลังแรงระเบิดจากมาราเนลโล</p>
+                        <div class="grid grid-cols-3 gap-2 border-t border-b border-white/5 py-4 my-4 text-center text-xs">
+                            <div>
+                                <span class="block text-white font-bold text-sm">1,000 HP</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">แรงม้าสูงสุด</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-bold text-sm">2.5 วินาที</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">0-100 กม./ชม.</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-bold text-sm">340 กม./ชม.</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">ความเร็วสูงสุด</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mt-6">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-widest text-brand-textGray">ราคาพิเศษ</span>
+                                <span class="text-lg font-bold text-white">เริ่มต้น 45,900,000 บาท</span>
+                            </div>
+                            <button onclick="openCarModal('ferrari-sf90')" class="px-4 py-2 bg-white/10 hover:bg-brand-red hover:text-white text-white rounded-lg text-xs font-bold transition duration-300">
+                                รายละเอียด
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lamborghini Aventador SVJ -->
+                <div class="car-card bg-brand-cardBg rounded-2xl overflow-hidden border border-brand-border group hover:border-brand-red/30 transition-all duration-500 hover:-translate-y-2" data-brand="lamborghini" data-name="Lamborghini Aventador SVJ">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80" alt="Lamborghini Aventador SVJ" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-brand-red text-white py-1 px-3 rounded-lg text-[10px] font-bold tracking-widest uppercase">ลิมิเต็ดเอดิชั่น</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold font-display text-white">Lamborghini Aventador SVJ</h4>
+                            <span class="text-xs text-brand-gold font-bold uppercase tracking-widest mt-1">1 OF 900</span>
+                        </div>
+                        <p class="text-xs text-brand-textGray mb-4">ขุมพลังไร้ระบบอัดอากาศ V12 รุ่นสุดท้ายที่ผลิตแบบจำกัดจำนวน</p>
+                        <div class="grid grid-cols-3 gap-2 border-t border-b border-white/5 py-4 my-4 text-center text-xs">
+                            <div>
+                                <span class="block text-white font-bold text-sm">770 HP</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">แรงม้าสูงสุด</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-bold text-sm">2.8 วินาที</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">0-100 กม./ชม.</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-bold text-sm">350 กม./ชม.</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">ความเร็วสูงสุด</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mt-6">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-widest text-brand-textGray">ราคาพิเศษ</span>
+                                <span class="text-lg font-bold text-white">สอบถามที่ปรึกษา</span>
+                            </div>
+                            <button onclick="openCarModal('lambo-svj')" class="px-4 py-2 bg-white/10 hover:bg-brand-red hover:text-white text-white rounded-lg text-xs font-bold transition duration-300">
+                                รายละเอียด
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Porsche 911 GT3 RS -->
+                <div class="car-card bg-brand-cardBg rounded-2xl overflow-hidden border border-brand-border group hover:border-brand-red/30 transition-all duration-500 hover:-translate-y-2" data-brand="porsche" data-name="Porsche 911 GT3 RS">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=800&q=80" alt="Porsche 911 GT3 RS" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-brand-red text-white py-1 px-3 rounded-lg text-[10px] font-bold tracking-widest uppercase">ตัวแข่งถนน</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold font-display text-white">Porsche 911 GT3 RS (992)</h4>
+                            <span class="text-xs text-green-500 font-bold uppercase tracking-widest mt-1">IN STOCK</span>
+                        </div>
+                        <p class="text-xs text-brand-textGray mb-4">ที่สุดของวิศวกรรมสนามแข่งสู่นิยามความพร้อมรบบนท้องถนนอย่างแท้จริง</p>
+                        <div class="grid grid-cols-3 gap-2 border-t border-b border-white/5 py-4 my-4 text-center text-xs">
+                            <div>
+                                <span class="block text-white font-bold text-sm">525 HP</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">แรงม้าสูงสุด</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-bold text-sm">3.2 วินาที</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">0-100 กม./ชม.</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-bold text-sm">296 กม./ชม.</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">ความเร็วสูงสุด</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mt-6">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-widest text-brand-textGray">ราคาพิเศษ</span>
+                                <span class="text-lg font-bold text-white">เริ่มต้น 24,900,000 บาท</span>
+                            </div>
+                            <button onclick="openCarModal('porsche-gt3rs')" class="px-4 py-2 bg-white/10 hover:bg-brand-red hover:text-white text-white rounded-lg text-xs font-bold transition duration-300">
+                                รายละเอียด
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- McLaren 720S Spider -->
+                <div class="car-card bg-brand-cardBg rounded-2xl overflow-hidden border border-brand-border group hover:border-brand-red/30 transition-all duration-500 hover:-translate-y-2" data-brand="mclaren" data-name="McLaren 720S Spider">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1627454820516-dc767bcb4d3e?auto=format&fit=crop&w=800&q=80" alt="McLaren 720S Spider" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-brand-red text-white py-1 px-3 rounded-lg text-[10px] font-bold tracking-widest uppercase">เปิดประทุน</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold font-display text-white">McLaren 720S Spider</h4>
+                            <span class="text-xs text-brand-textGray font-bold uppercase tracking-widest mt-1">BESTSELLER</span>
+                        </div>
+                        <p class="text-xs text-brand-textGray mb-4">ซุปเปอร์คาร์โครงสร้างคาร์บอนไฟเบอร์น้ำหนักเบาและมีความคล่องตัวสูง</p>
+                        <div class="grid grid-cols-3 gap-2 border-t border-b border-white/5 py-4 my-4 text-center text-xs">
+                            <div>
+                                <span class="block text-white font-bold text-sm">720 HP</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">แรงม้าสูงสุด</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-bold text-sm">2.9 วินาที</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">0-100 กม./ชม.</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-bold text-sm">341 กม./ชม.</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">ความเร็วสูงสุด</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mt-6">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-widest text-brand-textGray">ราคาพิเศษ</span>
+                                <span class="text-lg font-bold text-white">เริ่มต้น 28,500,000 บาท</span>
+                            </div>
+                            <button onclick="openCarModal('mclaren-720s')" class="px-4 py-2 bg-white/10 hover:bg-brand-red hover:text-white text-white rounded-lg text-xs font-bold transition duration-300">
+                                รายละเอียด
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Porsche Taycan Turbo S -->
+                <div class="car-card bg-brand-cardBg rounded-2xl overflow-hidden border border-brand-border group hover:border-brand-red/30 transition-all duration-500 hover:-translate-y-2" data-brand="porsche" data-name="Porsche Taycan Turbo S">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1611245749137-b6f120fc66ca?auto=format&fit=crop&w=800&q=80" alt="Porsche Taycan Turbo S" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-brand-red text-white py-1 px-3 rounded-lg text-[10px] font-bold tracking-widest uppercase">พลังงานไฟฟ้า 100%</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold font-display text-white">Porsche Taycan Turbo S</h4>
+                            <span class="text-xs text-brand-red font-bold uppercase tracking-widest mt-1">FAST EV</span>
+                        </div>
+                        <p class="text-xs text-brand-textGray mb-4">ยนตรกรรมสปอร์ตพลังงานไฟฟ้าเต็มพิกัดและมีความปลอดภัยเหนือจินตนาการ</p>
+                        <div class="grid grid-cols-3 gap-2 border-t border-b border-white/5 py-4 my-4 text-center text-xs">
+                            <div>
+                                <span class="block text-white font-bold text-sm">761 HP</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">แรงม้าสูงสุด</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-bold text-sm">2.8 วินาที</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">0-100 กม./ชม.</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-bold text-sm">260 กม./ชม.</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">ความเร็วสูงสุด</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mt-6">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-widest text-brand-textGray">ราคาพิเศษ</span>
+                                <span class="text-lg font-bold text-white">เริ่มต้น 11,900,000 บาท</span>
+                            </div>
+                            <button onclick="openCarModal('porsche-taycan')" class="px-4 py-2 bg-white/10 hover:bg-brand-red hover:text-white text-white rounded-lg text-xs font-bold transition duration-300">
+                                รายละเอียด
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lamborghini Huracán Tecnica -->
+                <div class="car-card bg-brand-cardBg rounded-2xl overflow-hidden border border-brand-border group hover:border-brand-red/30 transition-all duration-500 hover:-translate-y-2" data-brand="lamborghini" data-name="Lamborghini Huracán Tecnica">
+                    <div class="relative overflow-hidden h-64">
+                        <img src="https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=800&q=80" alt="Lamborghini Huracán Tecnica" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <span class="absolute top-4 left-4 bg-brand-red text-white py-1 px-3 rounded-lg text-[10px] font-bold tracking-widest uppercase">เครื่องยนต์ V10</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h4 class="text-xl font-bold font-display text-white">Huracán Tecnica</h4>
+                            <span class="text-xs text-green-500 font-bold uppercase tracking-widest mt-1">AVAILABLE</span>
+                        </div>
+                        <p class="text-xs text-brand-textGray mb-4">การผสานสุดยอดไดนามิกเข้ากับความสมดุลสูงสุดเพื่อการใช้งานได้ทุกวัน</p>
+                        <div class="grid grid-cols-3 gap-2 border-t border-b border-white/5 py-4 my-4 text-center text-xs">
+                            <div>
+                                <span class="block text-white font-bold text-sm">640 HP</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">แรงม้าสูงสุด</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-bold text-sm">3.2 วินาที</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">0-100 กม./ชม.</span>
+                            </div>
+                            <div>
+                                <span class="block text-white font-bold text-sm">325 กม./ชม.</span>
+                                <span class="text-[10px] text-brand-textGray uppercase tracking-widest">ความเร็วสูงสุด</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center mt-6">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-widest text-brand-textGray">ราคาพิเศษ</span>
+                                <span class="text-lg font-bold text-white">เริ่มต้น 22,900,000 บาท</span>
+                            </div>
+                            <button onclick="openCarModal('lambo-tecnica')" class="px-4 py-2 bg-white/10 hover:bg-brand-red hover:text-white text-white rounded-lg text-xs font-bold transition duration-300">
+                                รายละเอียด
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRE-SERVICING & CONCIERGE -->
+    <section id="services" class="bg-black py-24 border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-6 lg:px-16">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-xs uppercase tracking-widest text-brand-red font-bold mb-2">Our Services</h2>
+                <h3 class="text-3xl lg:text-5xl font-display font-black uppercase mb-4">ที่สุดแห่งบริการดูแลระดับ High-End</h3>
+                <p class="text-brand-textGray font-light text-sm sm:text-base">เราใส่ใจและประณีตในทุกรายละเอียดของการบริการ เพื่อให้คุณได้รับความพึงพอใจและความอุ่นใจเสมือนเป็นครอบครัวเดียวกับเรา</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-brand-cardBg/50 border border-brand-border rounded-2xl p-8 hover:border-brand-red/30 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center text-brand-red text-xl mb-6">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-3">APEX Workshop</h4>
+                    <p class="text-xs text-brand-textGray leading-relaxed">ศูนย์เทคนิคการซ่อมเฉพาะทางที่พร้อมสรรพด้วยเครื่องมือวินิจฉัยพิเศษส่งตรงจากโรงงานผู้จัดจำหน่ายในต่างประเทศ</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-brand-cardBg/50 border border-brand-border rounded-2xl p-8 hover:border-brand-red/30 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center text-brand-red text-xl mb-6">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-3">24/7 Cover Flatbed</h4>
+                    <p class="text-xs text-brand-textGray leading-relaxed">บริการขนย้ายซุปเปอร์คาร์ด้วยรถสไลด์ตู้ทึบที่ออกแบบมุมลาดเอียงต่ำเป็นพิเศษเพื่อรถท้องต่ำโดยเฉพาะ ปลอดภัยสูงสุด</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-brand-cardBg/50 border border-brand-border rounded-2xl p-8 hover:border-brand-red/30 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center text-brand-red text-xl mb-6">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-3">Premium Detailing</h4>
+                    <p class="text-xs text-brand-textGray leading-relaxed">บริการเคลือบสีและฟิล์มป้องกันรอยขีดข่วนเกรดที่ดีที่สุด ป้องกันเศษหินจากการทำความเร็วสูงได้อย่างไร้รอยต่อ</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-brand-cardBg/50 border border-brand-border rounded-2xl p-8 hover:border-brand-red/30 transition duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-red/10 flex items-center justify-center text-brand-red text-xl mb-6">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <h4 class="text-lg font-bold mb-3">Bespoke Financing</h4>
+                    <p class="text-xs text-brand-textGray leading-relaxed">บริการให้คำปรึกษาด้านการเงิน โครงสร้างภาษี และการจัดเตรียมสัญญาเช่าซื้อแบบยืดหยุ่นที่เหมาะกับธุรกิจคุณ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE & VIP CLUB SECTION -->
+    <section id="experience" class="py-24 bg-brand-darkBg relative overflow-hidden">
+        <!-- Visual Accent -->
+        <div class="absolute -right-64 bottom-0 w-96 h-96 bg-brand-red/5 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-16 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="w-full lg:w-1/2">
+                    <div class="relative rounded-3xl overflow-hidden border border-brand-border">
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80" alt="VIP Member Track Day" class="w-full h-[450px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 p-6 bg-brand-cardBg/90 premium-blur border border-white/10 rounded-2xl">
+                            <p class="text-brand-red text-xs uppercase tracking-widest font-bold">Exclusive Club Privilege</p>
+                            <h4 class="text-lg font-bold font-display mt-1">APEX Track Day at Chang International Circuit</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 space-y-6">
+                    <h2 class="text-xs uppercase tracking-widest text-brand-red font-bold">VIP Club Experience</h2>
+                    <h3 class="text-3xl lg:text-5xl font-display font-black uppercase">ร่วมเป็นหนึ่งในครอบครัว<br><span class="text-brand-gold">APEX ELITE CLUB</span></h3>
+                    <p class="text-brand-textGray font-light text-sm sm:text-base leading-relaxed">
+                        การเป็นเจ้าของรถกับ APEX Exotics ไม่ใช่เพียงการทำธุรกรรม แต่คือตั๋วผ่านทางเข้าสู่สังคมที่รวบรวมเหล่าบุคคลผู้ทรงเกียรติและหลงใหลในความแรงและเอกสิทธิ์ของการขับขี่อย่างแท้จริง
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="text-brand-red mt-1"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h5 class="font-bold text-white text-sm">สิทธิ์เข้าร่วม Exclusive Track Days</h5>
+                                <p class="text-xs text-brand-textGray">ร่วมระเบิดความเร็วกดทำเวลาบนสนามแข่งที่ได้รับรองมาตรฐาน FIA เวิลด์คลาสพร้อมโค้ชมืออาชีพ</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="text-brand-red mt-1"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h5 class="font-bold text-white text-sm">บริการช่วยเหลือฉุกเฉินระดับพรีเมียม</h5>
+                                <p class="text-xs text-brand-textGray">อุ่นใจทุกการขับขี่ตลอด 24 ชั่วโมง ทั่วไทย ด้วยระบบประสานงานที่รวดเร็วทันใจ</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="text-brand-red mt-1"><i class="fa-solid fa-circle-check"></i></div>
+                            <div>
+                                <h5 class="font-bold text-white text-sm">กิจกรรมทริปต่างแดนกับซุปเปอร์คาร์</h5>
+                                <p class="text-xs text-brand-textGray">ร่วมขบวนคาราวานขับขี่ลัดเลาะตามทัศนียภาพที่งดงามที่สุด และดินเนอร์หรูในโรงแรม 6 ดาวระดับประเทศ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US SECTION & STATS -->
+    <section id="about" class="py-24 bg-black border-t border-brand-border">
+        <div class="max-w-7xl mx-auto px-6 lg:px-16">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <!-- Text Area -->
+                <div class="w-full lg:w-1/2 space-y-6">
+                    <h2 class="text-xs uppercase tracking-widest text-brand-red font-bold">Our Heritage</h2>
+                    <h3 class="text-3xl lg:text-5xl font-display font-black uppercase">ผู้ขับเคลื่อนประวัติศาสตร์และวงการความแรงในเมืองไทย</h3>
+                    <p class="text-brand-textGray text-sm sm:text-base font-light leading-relaxed">
+                        กว่าหนึ่งทศวรรษที่เราได้เปิดประตูให้เหล่าผู้แสวงหาขีดสุดความเร็วได้สัมผัสกับรถสปอร์ตระดับสมบูรณ์แบบ เราเป็นผู้บุกเบิกตลาดรถนำเข้าซุปเปอร์คาร์ที่มีประวัติประณีตและโปร่งใสที่สุด ด้วยทีมงานที่เติบโตมาจากสายงานยานยนต์ชั้นสูงระดับสากล
+                    </p>
+                    <p class="text-brand-textGray text-sm font-light leading-relaxed">
+                        เรามั่นใจว่ารถยนต์ที่จอดอยู่ในโชว์รูมของเราทุกคันคือรถยนต์ที่ดีที่สุด ไม่มีร่องรอยอุบัติเหตุ และได้รับการตรวจรักษาอย่างพิถีพิถันจากเครื่องสแกนประมวลผลอันทันสมัย
+                    </p>
+                    
+                    <div class="grid grid-cols-3 gap-6 pt-6">
+                        <div class="text-center p-4 bg-brand-cardBg/50 border border-brand-border rounded-2xl">
+                            <span class="block text-3xl font-display font-extrabold text-brand-red">10+</span>
+                            <span class="text-[10px] text-brand-textGray uppercase tracking-widest font-semibold">ปีแห่งประสบการณ์</span>
+                        </div>
+                        <div class="text-center p-4 bg-brand-cardBg/50 border border-brand-border rounded-2xl">
+                            <span class="block text-3xl font-display font-extrabold text-brand-red">500+</span>
+                            <span class="text-[10px] text-brand-textGray uppercase tracking-widest font-semibold">ส่งมอบความพึงพอใจ</span>
+                        </div>
+                        <div class="text-center p-4 bg-brand-cardBg/50 border border-brand-border rounded-2xl">
+                            <span class="block text-3xl font-display font-extrabold text-brand-red">100%</span>
+                            <span class="text-[10px] text-brand-textGray uppercase tracking-widest font-semibold">การันตีประวัติรถ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphic/Visual Area -->
+                <div class="w-full lg:w-1/2">
+                    <div class="grid grid-cols-2 gap-4">
+                        <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=400&q=80" alt="Showroom View" class="w-full h-64 object-cover rounded-2xl border border-brand-border">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e11c27e8b79?auto=format&fit=crop&w=400&q=80" alt="Detailing Close Up" class="w-full h-64 object-cover rounded-2xl border border-brand-border mt-8">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION (INTERACTIVE ACCORDION) -->
+    <section class="py-24 bg-brand-darkBg border-t border-brand-border">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-xs uppercase tracking-widest text-brand-red font-bold mb-2">Have Questions?</h2>
+                <h3 class="text-3xl font-display font-black uppercase">คำถามที่พบบ่อย (FAQs)</h3>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-brand-cardBg border border-brand-border rounded-2xl overflow-hidden transition-all duration-300">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-bold text-sm sm:text-base">1. รถซุปเปอร์คาร์ที่ทาง APEX Exotics นำเข้ามา มีการตรวจสอบประวัติอย่างไร?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500">
+                        <p class="px-6 pb-5 text-xs sm:text-sm text-brand-textGray leading-relaxed">
+                            รถยนต์ของเราทุกคันต้องผ่านการรับประกันประวัติ 100% โดยมีการตรวจสภาพโครงสร้าง ตัวถัง และระบบไฟฟ้าผ่านโปรแกรมอย่างเป็นทางการจากผู้เชี่ยวชาญก่อนจัดส่งนำเข้า ลูกค้าจะได้รับรายงานประวัติโดยละเอียดและเอกสารทางกฎหมายฉบับสมบูรณ์
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-brand-cardBg border border-brand-border rounded-2xl overflow-hidden transition-all duration-300">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-bold text-sm sm:text-base">2. หากต้องการนัดเข้าชมรถในโชว์รูม ต้องเตรียมการอย่างไร?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500">
+                        <p class="px-6 pb-5 text-xs sm:text-sm text-brand-textGray leading-relaxed">
+                            เพื่อการต้อนรับอย่างประณีตและเปี่ยมไปด้วยความเป็นส่วนตัว เราเปิดให้บริการโดยการนัดหมายล่วงหน้าเท่านั้น คุณสามารถจองคิวผ่านระบบลงทะเบียนหน้าเว็บไซต์นี้ หรือติดต่อที่ปรึกษาโดยตรง โดยเราจะมีทีมงานฝ่ายต้อนรับส่วนบุคคลคอยต้อนรับตั้งแต่วินาทีแรกที่เดินทางมาถึง
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-brand-cardBg border border-brand-border rounded-2xl overflow-hidden transition-all duration-300">
+                    <button class="faq-toggle w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-bold text-sm sm:text-base">3. ทาง APEX Exotics มีศูนย์บริการสำหรับดูแลหลังการขายหรือไม่?</span>
+                        <i class="fa-solid fa-chevron-down text-brand-red transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-500">
+                        <p class="px-6 pb-5 text-xs sm:text-sm text-brand-textGray leading-relaxed">
+                            เรามีศูนย์บริการแบบครบวงจร (APEX Workshop) ที่ได้รับการรับรองมาตรฐาน พร้อมอุปกรณ์สแกนเฉพาะทางสำหรับแบรนด์หลัก เช่น Ferrari, Lamborghini, McLaren และ Porsche พร้อมทั้งอะไหล่แท้ส่งตรงจากต่างประเทศ ทำให้ท่านไร้กังวลหลังรับรถยนต์ไปแล้ว
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & APPOINTMENT RESERVATION -->
+    <section id="contact" class="py-24 bg-black relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <!-- Left: Connection Information -->
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-xs uppercase tracking-widest text-brand-red font-bold mb-2">Connect With Us</h2>
+                        <h3 class="text-3xl lg:text-5xl font-display font-black uppercase mb-4">พร้อมพาท่านก้าวเข้าสู่มิติใหม่ของความแรง</h3>
+                        <p class="text-brand-textGray font-light text-sm sm:text-base">กรอกข้อมูลสำหรับนัดหมายเพื่อสัมผัสความหรูหราก่อนใคร หรือส่งข้อความหาเรา ที่ปรึกษาระดับ Exclusive ของเราจะติดต่อกลับภายใน 2 ชั่วโมง</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 bg-brand-cardBg/30 rounded-2xl border border-brand-border">
+                            <div class="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center text-brand-red">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="text-xs sm:text-sm">
+                                <span class="block font-bold">LOCATION SHOWROOM</span>
+                                <span class="text-brand-textGray">123 ถนนสุขุมวิท แขวงคลองเตย เขตวัฒนา กรุงเทพฯ 10110</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 bg-brand-cardBg/30 rounded-2xl border border-brand-border">
+                            <div class="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center text-brand-red">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="text-xs sm:text-sm">
+                                <span class="block font-bold">HOTLINE CALL</span>
+                                <span class="text-brand-textGray">02-123-4567, 089-999-9999 (สายด่วน)</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 bg-brand-cardBg/30 rounded-2xl border border-brand-border">
+                            <div class="w-10 h-10 rounded-xl bg-brand-red/10 flex items-center justify-center text-brand-red">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="text-xs sm:text-sm">
+                                <span class="block font-bold">EMAIL ADDRESS</span>
+                                <span class="text-brand-textGray">concierge@apexexotics.com</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Custom Contact Form -->
+                <div class="bg-brand-cardBg border border-brand-border p-8 rounded-3xl relative">
+                    <h4 class="text-xl font-bold font-display mb-6 uppercase tracking-wider text-brand-red">ฟอร์มขอข้อมูลนัดหมายล่วงหน้า</h4>
+                    
+                    <form id="appointment-form" onsubmit="handleFormSubmission(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-brand-textGray font-bold mb-2">ชื่อ - นามสกุล ของท่าน</label>
+                            <input type="text" id="form-name" required placeholder="ตัวอย่าง: คุณ กิตติพงษ์ มั่นคง" class="w-full bg-brand-darkBg border border-brand-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-red text-white">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest text-brand-textGray font-bold mb-2">เบอร์โทรศัพท์ติดต่อ</label>
+                                <input type="tel" id="form-phone" required placeholder="ตัวอย่าง: 0899999999" class="w-full bg-brand-darkBg border border-brand-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-red text-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-widest text-brand-textGray font-bold mb-2">อีเมลติดต่อ</label>
+                                <input type="email" id="form-email" required placeholder="ตัวอย่าง: name@gmail.com" class="w-full bg-brand-darkBg border border-brand-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-red text-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-brand-textGray font-bold mb-2">รุ่นซุปเปอร์คาร์ที่ท่านสนใจ</label>
+                            <select id="form-interest" class="w-full bg-brand-darkBg border border-brand-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-red text-white">
+                                <option value="Ferrari SF90 Stradale">Ferrari SF90 Stradale</option>
+                                <option value="Lamborghini Aventador SVJ">Lamborghini Aventador SVJ</option>
+                                <option value="Porsche 911 GT3 RS">Porsche 911 GT3 RS (992)</option>
+                                <option value="McLaren 720S Spider">McLaren 720S Spider</option>
+                                <option value="Porsche Taycan Turbo S">Porsche Taycan Turbo S</option>
+                                <option value="Lamborghini Huracán Tecnica">Lamborghini Huracán Tecnica</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-brand-textGray font-bold mb-2">หมายเหตุเพิ่มเติม / วันที่นัดหมาย</label>
+                            <textarea id="form-message" rows="3" placeholder="ระบุช่วงเวลา วันที่ต้องการเข้าชม หรือสิ่งอื่นที่ท่านประสงค์ขอรับการดูแล..." class="w-full bg-brand-darkBg border border-brand-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-red text-white"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-brand-red hover:bg-brand-redHover text-white font-bold uppercase tracking-widest rounded-xl shadow-lg transition duration-300">
+                            ส่งคำขอจองสิทธิ์ / นัดหมาย
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER WITH NEWSLETTER -->
+    <footer class="bg-[#050505] border-t border-brand-border pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-16 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <!-- Brand Column -->
+            <div class="space-y-4">
+                <a href="#home" class="font-display text-2xl font-black uppercase tracking-widest text-white">
+                    APEX<span class="text-brand-red">EXOTICS</span>
+                </a>
+                <p class="text-xs text-brand-textGray leading-relaxed">
+                    ผู้นำเข้าและจัดจำหน่ายอัครยานยนต์สมรรถนะสูงชั้นแนวหน้าของประเทศไทย มอบประสบการณ์และการขับขี่ที่ดีเยี่ยมในทุกระดับการบริการ
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-8 h-8 rounded-full bg-brand-cardBg flex items-center justify-center text-brand-textGray hover:text-white hover:bg-brand-red transition"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-brand-cardBg flex items-center justify-center text-brand-textGray hover:text-white hover:bg-brand-red transition"><i class="fa-brands fa-instagram text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-brand-cardBg flex items-center justify-center text-brand-textGray hover:text-white hover:bg-brand-red transition"><i class="fa-brands fa-youtube text-xs"></i></a>
+                    <a href="#" class="w-8 h-8 rounded-full bg-brand-cardBg flex items-center justify-center text-brand-textGray hover:text-white hover:bg-brand-red transition"><i class="fa-brands fa-tiktok text-xs"></i></a>
+                </div>
+            </div>
+
+            <!-- Useful Menus -->
+            <div>
+                <h5 class="text-xs uppercase tracking-widest text-white font-bold mb-4">คลังข้อมูลและเมนูหลัก</h5>
+                <ul class="space-y-2 text-xs text-brand-textGray">
+                    <li><a href="#home" class="hover:text-brand-red transition">หน้าแรก</a></li>
+                    <li><a href="#showroom" class="hover:text-brand-red transition">โชว์รูมสินค้าซุปเปอร์คาร์</a></li>
+                    <li><a href="#services" class="hover:text-brand-red transition">บริการหลังการขายระดับพรีเมียม</a></li>
+                    <li><a href="#experience" class="hover:text-brand-red transition">VIP สิทธิพิเศษการครอบครอง</a></li>
+                </ul>
+            </div>
+
+            <!-- Our Brands -->
+            <div>
+                <h5 class="text-xs uppercase tracking-widest text-white font-bold mb-4">บริการช่วยเหลือ</h5>
+                <ul class="space-y-2 text-xs text-brand-textGray">
+                    <li><a href="#contact" class="hover:text-brand-red transition">จองทดลองขับ (Exclusive Test Drive)</a></li>
+                    <li><a href="#contact" class="hover:text-brand-red transition">สมัครงานกับเรา (Career Opportunities)</a></li>
+                    <li><a href="#" class="hover:text-brand-red transition">นโยบายความเป็นส่วนตัว (Privacy Policy)</a></li>
+                    <li><a href="#" class="hover:text-brand-red transition">ข้อกำหนดเงื่อนไข (Terms of Services)</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter Signup -->
+            <div class="space-y-4">
+                <h5 class="text-xs uppercase tracking-widest text-white font-bold">รับสิทธิ์ก่อนใคร</h5>
+                <p class="text-xs text-brand-textGray leading-relaxed">
+                    สมัครสมาชิกข่าวสารเพื่อรับข่าวการเปิดตัวรถลิมิเต็ดและการแจ้งข้อมูลก่อนเปิดเผยสู่สาธารณะ
+                </p>
+                <div class="flex">
+                    <input type="email" placeholder="กรอกอีเมลของคุณ..." class="bg-brand-darkBg border border-brand-border rounded-l-xl px-4 py-2.5 text-xs focus:outline-none focus:border-brand-red w-full text-white">
+                    <button onclick="handleNewsletter(event)" class="bg-brand-red hover:bg-brand-redHover px-4 text-xs font-bold uppercase rounded-r-xl transition">สมัคร</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-16 pt-8 border-t border-brand-border flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-brand-textGray uppercase tracking-widest">
+            <span>&copy; 2026 APEX EXOTICS CO., LTD. ALL RIGHTS RESERVED.</span>
+            <span>DEVELOPED FOR SUPREME PERFORMANCE ENTHUSIASTS</span>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE CAR DETAILS MODAL -->
+    <div id="car-modal" class="fixed inset-0 z-50 bg-black/90 premium-blur flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-brand-cardBg border border-brand-border w-full max-w-3xl rounded-3xl overflow-hidden relative shadow-2xl transition-all duration-500 scale-95 max-h-[90vh] overflow-y-auto">
+            
+            <button onclick="closeCarModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 hover:bg-brand-red text-white flex items-center justify-center transition focus:outline-none">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="flex flex-col md:flex-row h-full">
+                <!-- Image Side -->
+                <div class="w-full md:w-1/2 relative h-64 md:h-auto min-h-[250px]">
+                    <img id="modal-img" src="" alt="Car Image" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black/80 md:from-transparent to-transparent"></div>
+                </div>
+
+                <!-- Info Side -->
+                <div class="w-full md:w-1/2 p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <span id="modal-tag" class="inline-block bg-brand-red/10 border border-brand-red/30 text-brand-red text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-lg mb-2">Tag</span>
+                        <h4 id="modal-title" class="text-2xl sm:text-3xl font-display font-black uppercase mb-2">Car Title</h4>
+                        <p id="modal-desc" class="text-xs text-brand-textGray mb-6 leading-relaxed">Car Description Goes Here</p>
+                        
+                        <div class="space-y-3 mb-8">
+                            <div class="flex justify-between items-center text-xs border-b border-white/5 pb-2">
+                                <span class="text-brand-textGray uppercase tracking-widest">ขุมพลังแรงม้า</span>
+                                <span id="modal-hp" class="font-bold text-white">Power HP</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs border-b border-white/5 pb-2">
+                                <span class="text-brand-textGray uppercase tracking-widest">0-100 กม./ชม.</span>
+                                <span id="modal-acceleration" class="font-bold text-white">Accel Secs</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs border-b border-white/5 pb-2">
+                                <span class="text-brand-textGray uppercase tracking-widest">ความเร็วสูงสุด</span>
+                                <span id="modal-topspeed" class="font-bold text-white">Top speed km/h</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs border-b border-white/5 pb-2">
+                                <span class="text-brand-textGray uppercase tracking-widest">ราคาจดทะเบียนเริ่มต้น</span>
+                                <span id="modal-price" class="font-bold text-brand-red text-sm">Price THB</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button onclick="bookDirectlyFromModal()" class="flex-1 py-3 bg-brand-red hover:bg-brand-redHover text-white font-bold uppercase tracking-widest text-xs rounded-xl transition duration-300">
+                            จองชมรถคันนี้
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUSTOM PREMIUM TOAST SYSTEM -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm w-full"></div>
+
+    <!-- LOGICAL ENGINE (JAVASCRIPT) -->
+    <script>
+        // Global variables representing vehicle database in detail
+        const supercarDatabase = {
+            'ferrari-sf90': {
+                title: 'Ferrari SF90 Stradale',
+                tag: 'พร้อมส่งมอบ',
+                desc: 'ที่สุดแห่งวิทยาการยานยนต์ปลั๊กอินไฮบริดรุ่นแรกที่ทรงพลังที่สุดของค่าย มอบสัมผัสแห่งแรงเหวี่ยงที่ทะลุพิกัดการขับขี่มาตรฐาน พร้อมด้วยดีไซน์โฉบเฉี่ยวเร้าใจสะกดจิตวิญญาณ',
+                hp: '1,000 HP',
+                acceleration: '2.5 วินาที',
+                topspeed: '340 กม./ชม.',
+                price: 'เริ่มต้น 45,900,000 บาท',
+                img: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80'
+            },
+            'lambo-svj': {
+                title: 'Lamborghini Aventador SVJ',
+                tag: 'ลิมิเต็ดเอดิชั่น (1 Of 900)',
+                desc: 'ม้าลำพองผู้ทระนงมาพร้อมขุมพลัง V12 แบบไร้ระบบอัดอากาศรุ่นสุดท้ายของโลก ออกแบบโครงสร้างและฟังก์ชั่น Aero เกรดรถแข่ง เพื่อสร้างเกียรติยศที่ไม่มีวันเลือนหายจากใจคุณ',
+                hp: '770 HP',
+                acceleration: '2.8 วินาที',
+                topspeed: '350 กม./ชม.',
+                price: 'โปรดติดต่อสอบถามเจ้าหน้าที่',
+                img: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80'
+            },
+            'porsche-gt3rs': {
+                title: 'Porsche 911 GT3 RS (992)',
+                tag: 'สปอร์ตพันธุ์แท้สนามแข่ง',
+                desc: 'ได้รับการปรับแต่งแอโรไดนามิกสูงสุดเพื่อท้าทายขีดจำกัดแห่งแรงกด อุปกรณ์ดักลมและสปอยเลอร์หลังขนาดใหญ่สไตล์ตัวแข่งที่สามารถปรับองศาแบบ DRS ได้เต็มรูปแบบ',
+                hp: '525 HP',
+                acceleration: '3.2 วินาที',
+                topspeed: '296 กม./ชม.',
+                price: 'เริ่มต้น 24,900,000 บาท',
+                img: 'https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=800&q=80'
+            },
+            'mclaren-720s': {
+                title: 'McLaren 720S Spider',
+                tag: 'พลังโครงสร้างคาร์บอนไฟเบอร์',
+                desc: 'โครงสร้างแบบ Monocage II-S ที่เบาและแข็งแรงที่สุด ให้คุณเปิดรับสัมผัสสุนทรียศาสตร์แห่งลมแรงด้วยการพับเปิดหลังคาเพียง 11 วินาที เร่งเร้าทุกประสาทสัมผัสของการเดินทาง',
+                hp: '720 HP',
+                acceleration: '2.9 วินาที',
+                topspeed: '341 กม./ชม.',
+                price: 'เริ่มต้น 28,500,000 บาท',
+                img: 'https://images.unsplash.com/photo-1627454820516-dc767bcb4d3e?auto=format&fit=crop&w=800&q=80'
+            },
+            'porsche-taycan': {
+                title: 'Porsche Taycan Turbo S',
+                tag: 'พลังงานไฟฟ้า 100%',
+                desc: 'ขีดสุดความแรงใหม่ไร้ซึ่งมลพิษ ออกแบบโครงสร้างใต้ท้องรถบาลานซ์จุดศูนย์ถ่วงได้อย่างดีเยี่ยม ยกระดับมาตรฐานการออกตัวและขับขี่อย่างเงียบสงบแต่แฝงไว้ด้วยพละกำลังมหาศาล',
+                hp: '761 HP',
+                acceleration: '2.8 วินาที',
+                topspeed: '260 กม./ชม.',
+                price: 'เริ่มต้น 11,900,000 บาท',
+                img: 'https://images.unsplash.com/photo-1611245749137-b6f120fc66ca?auto=format&fit=crop&w=800&q=80'
+            },
+            'lambo-tecnica': {
+                title: 'Lamborghini Huracán Tecnica',
+                tag: 'ระบบขับเคลื่อนล้อหลัง',
+                desc: 'เครื่องยนต์ V10 ขับหลังเต็มรูปแบบ มอบความคล่องตัวในสนามแข่งพร้อมความสบายในทัศนวิสัยสตรีทคาร์ ผสมความโฉบเฉี่ยวแนวศิลปะและสมดุลวิศวกรรมการเลี้ยวอย่างเหนือชั้น',
+                hp: '640 HP',
+                acceleration: '3.2 วินาที',
+                topspeed: '325 กม./ชม.',
+                price: 'เริ่มต้น 22,900,000 บาท',
+                img: 'https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=800&q=80'
+            }
+        };
+
+        // Header Background Controller on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 40) {
+                header.classList.add('bg-brand-darkBg', 'py-4', 'shadow-2xl');
+                header.classList.remove('bg-black/60', 'py-6');
+            } else {
+                header.classList.add('bg-black/60', 'py-6');
+                header.classList.remove('bg-brand-darkBg', 'py-4', 'shadow-2xl');
+            }
+        });
+
+        // Mobile Menu Drawer Controls
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        const closeMobileDrawer = () => {
+            mobileMenu.classList.add('translate-x-full');
+        };
+
+        closeMenuBtn.addEventListener('click', closeMobileDrawer);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMobileDrawer));
+
+        // Active Navigation Link on Scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 120) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('after:w-full');
+                link.classList.add('after:w-0');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('after:w-full');
+                    link.classList.remove('after:w-0');
+                }
+            });
+        });
+
+        // Filtering & Search Mechanics
+        let activeFilter = 'all';
+
+        function setActiveFilter(filter) {
+            activeFilter = filter;
+            
+            // Adjust Button styles
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(filter) || (filter === 'all' && btn.textContent === 'All Vehicles')) {
+                    btn.classList.add('bg-brand-red', 'text-white');
+                    btn.classList.remove('bg-brand-cardBg', 'border-brand-border');
+                } else {
+                    btn.classList.remove('bg-brand-red', 'text-white');
+                    btn.classList.add('bg-brand-cardBg', 'border-brand-border');
+                }
+            });
+
+            filterCars();
+        }
+
+        function filterCars() {
+            const searchQuery = document.getElementById('car-search').value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.car-card');
+
+            cards.forEach(card => {
+                const brand = card.getAttribute('data-brand');
+                const name = card.getAttribute('data-name').toLowerCase();
+
+                const matchesBrand = activeFilter === 'all' || brand === activeFilter;
+                const matchesSearch = name.includes(searchQuery);
+
+                if (matchesBrand && matchesSearch) {
+                    card.style.display = 'block';
+                    // Trigger a smooth fade-in look
+                    card.style.opacity = '1';
+                } else {
+                    card.style.display = 'none';
+                    card.style.opacity = '0';
+                }
+            });
+        }
+
+        // Interactive Modals Setup
+        function openCarModal(id) {
+            const data = supercarDatabase[id];
+            if (!data) return;
+
+            document.getElementById('modal-img').src = data.img;
+            document.getElementById('modal-img').alt = data.title;
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-tag').innerText = data.tag;
+            document.getElementById('modal-desc').innerText = data.desc;
+            document.getElementById('modal-hp').innerText = data.hp;
+            document.getElementById('modal-acceleration').innerText = data.acceleration;
+            document.getElementById('modal-topspeed').innerText = data.topspeed;
+            document.getElementById('modal-price').innerText = data.price;
+
+            const modal = document.getElementById('car-modal');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            
+            // Scaled container bounce
+            setTimeout(() => {
+                modal.querySelector('.scale-95').classList.remove('scale-95');
+                modal.querySelector('.scale-95')?.classList.add('scale-100');
+            }, 50);
+        }
+
+        function closeCarModal() {
+            const modal = document.getElementById('car-modal');
+            modal.querySelector('.scale-100')?.classList.remove('scale-100');
+            modal.querySelector('.scale-100')?.classList.add('scale-95');
+
+            setTimeout(() => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+            }, 150);
+        }
+
+        // Auto-select and scroll from Modal button directly
+        function bookDirectlyFromModal() {
+            const carTitle = document.getElementById('modal-title').innerText;
+            const selectElement = document.getElementById('form-interest');
+            
+            // Loop through options to find matches
+            for (let i = 0; i < selectElement.options.length; i++) {
+                if (selectElement.options[i].value.includes(carTitle) || carTitle.includes(selectElement.options[i].value)) {
+                    selectElement.selectedIndex = i;
+                    break;
+                }
+            }
+
+            closeCarModal();
+            setTimeout(() => {
+                document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('form-name').focus();
+            }, 350);
+        }
+
+        // Accordion (FAQ) mechanics
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+
+                // Close all other open ones
+                document.querySelectorAll('.faq-content').forEach(item => {
+                    item.style.maxHeight = '0px';
+                    item.previousElementSibling.querySelector('i').classList.remove('rotate-180');
+                    item.parentElement.classList.remove('border-brand-red/30');
+                });
+
+                if (!isOpen) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    icon.classList.add('rotate-180');
+                    this.parentElement.classList.add('border-brand-red/30');
+                }
+            });
+        });
+
+        // Premium Custom Toasts Instead of window.alert()
+        function showNotification(title, message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            toast.className = `p-4 rounded-2xl border flex items-start gap-3 shadow-2xl transform translate-y-4 opacity-0 transition-all duration-300 ${
+                type === 'success' 
+                ? 'bg-brand-cardBg border-green-500/30 text-white' 
+                : 'bg-brand-cardBg border-brand-red/30 text-white'
+            }`;
+
+            const icon = type === 'success' 
+                ? '<i class="fa-solid fa-circle-check text-green-500 text-lg"></i>' 
+                : '<i class="fa-solid fa-circle-exclamation text-brand-red text-lg"></i>';
+
+            toast.innerHTML = `
+                <div class="mt-0.5">${icon}</div>
+                <div class="flex-1">
+                    <h5 class="text-xs uppercase tracking-widest font-bold font-display">${title}</h5>
+                    <p class="text-xs text-brand-textGray mt-1">${message}</p>
+                </div>
+            `;
+
+            container.appendChild(toast);
+
+            // Animate in
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 50);
+
+            // Auto dismiss after 4 seconds
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 4000);
+        }
+
+        // Mock Submission handlers
+        function handleFormSubmission(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('form-name').value;
+            const model = document.getElementById('form-interest').value;
+
+            // Clear Form fields
+            document.getElementById('appointment-form').reset();
+
+            // Notify customer in styled premium block
+            showNotification(
+                'ลงทะเบียนนัดหมายเรียบร้อย!',
+                `ขอขอบพระคุณ คุณ ${name} ขณะนี้ฝ่ายบริการลูกค้าส่วนบุคคลของ APEX EXOTICS ได้รับความต้องการเข้าชม ${model} เรียบร้อยแล้ว เราจะเร่งติดต่อกลับอย่างเร็วที่สุด`
+            );
+        }
+
+        function handleNewsletter(event) {
+            event.preventDefault();
+            const input = event.target.previousElementSibling;
+            
+            if (input && input.value.trim() !== "") {
+                const email = input.value;
+                input.value = "";
+                showNotification(
+                    'สมัครสมาชิกสำเร็จ',
+                    `ระบบได้ลงทะเบียนอีเมล: ${email} เข้าคลังข่าวสารระดับพรีเมียมเรียบร้อยแล้ว!`
+                );
+            } else {
+                showNotification(
+                    'ข้อผิดพลาด',
+                    'กรุณากรอกอีเมลของท่านก่อนทำรายการส่งข้อมูล',
+                    'error'
+                );
+            }
+        }
+    </script>
+</body>
+</html>
